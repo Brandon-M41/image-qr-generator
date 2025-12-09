@@ -1,0 +1,23 @@
+doctype html
+html
+  head
+    title Generate Image
+  body
+    h1 Generate Image
+    form(method='POST' action='/generate-image')
+      label(for='width') Width:
+      input(type='number', name='width', required)
+      br
+      label(for='height') Height:
+      input(type='number', name='height', required)
+      br
+      label(for='blur') Blur:
+      input(type='number', name='blur' min='0')
+      br
+      label(for='grayscale') Grayscale:
+      input(type='checkbox', name='grayscale')
+      br
+      button(type='submit') Generate
+    if imageUrl
+      h2 Result:
+      img(src=imageUrl)

@@ -1,0 +1,20 @@
+doctype html
+html
+  head
+    title Generate QR Code
+  body
+    h1 Generate QR Code
+    form(method='POST' action='/generate-qr-code')
+      label(for='width') Width:
+      input(type='number', name='width', required)
+      br
+      label(for='height') Height:
+      input(type='number', name='height', required)
+      br
+      label(for='value') Value:
+      input(type='text', name='value', required)
+      br
+      button(type='submit') Generate
+    if qrUrl
+      h2 Result:
+      img(src=qrUrl)
